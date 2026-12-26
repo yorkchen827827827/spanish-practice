@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spanish exam prep</title>
+<meta name="description" content="Spanish practice: flashcards and fill-in exercises for desk words, family, looks, character and opposites, with Traditional Chinese and English meanings, and a number trainer up to a million.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400..700;1,400..700&family=Noto+Serif+TC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--c:#1c44a6;--ink:#15224f;--y:#f3b61f;--l:#cfdcf6;--m:#7d9fe0;--red:#b3261e;--och:#7d5200;
+--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23fff'/%3E%3Cpath fill='%231c44a6' d='M24 5l5 14 14 5-14 5-5 14-5-14-14-5 14-5z'/%3E%3Ccircle cx='24' cy='24' r='4.5' fill='%23f3b61f'/%3E%3Cg fill='%23f3b61f' stroke='%231c44a6' stroke-width='4'%3E%3Ccircle r='9'/%3E%3Ccircle cx='48' r='9'/%3E%3Ccircle cy='48' r='9'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Ibarra Real Nova","Noto Serif TC",Georgia,"Songti TC",serif;font-weight:500;overflow-x:clip}
+[hidden]{display:none!important}
+.strip{height:48px;background:var(--tile) center/48px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+h1,h2{line-height:1.05;margin:0;font-weight:600;color:var(--c);text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,36px)}
+p{margin:0;max-width:62ch}
+[lang=zh-Hant]{font-family:"Noto Serif TC","Songti TC",serif}
+
+header .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+header p{margin-top:8px}
+header.band{padding-block:clamp(20px,3vw,34px)}
+
+button{font:inherit;font-weight:600;color:var(--c);background:#fff;border:1.5px solid var(--c);border-radius:3px;min-height:44px;padding:6px 16px;cursor:pointer}
+button:hover{background:var(--l)}
+button:disabled{opacity:.5;cursor:default;background:none}
+button.go{background:var(--y);border-color:var(--y);color:var(--ink)}
+button.go:hover{background:#ffcb4d}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap}
+.seg button{border-radius:0;margin-left:-1.5px}
+.seg button:first-child{border-radius:3px 0 0 3px;margin-left:0}
+.seg button:last-child{border-radius:0 3px 3px 0}
+.seg button[aria-pressed=true]{background:var(--c);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* azulejo tile: quarter roundels in each corner, so neighbours complete the circle */
+.az{--r:26px;background:
+radial-gradient(circle at 0 0,var(--y) 0 26%,#fff 27% 38%,var(--c) 40% 66%,transparent 68%) 0 0/var(--r) var(--r),
+radial-gradient(circle at 100% 0,var(--y) 0 26%,#fff 27% 38%,var(--c) 40% 66%,transparent 68%) 100% 0/var(--r) var(--r),
+radial-gradient(circle at 0 100%,var(--y) 0 26%,#fff 27% 38%,var(--c) 40% 66%,transparent 68%) 0 100%/var(--r) var(--r),
+radial-gradient(circle at 100% 100%,var(--y) 0 26%,#fff 27% 38%,var(--c) 40% 66%,transparent 68%) 100% 100%/var(--r) var(--r),#fff;background-repeat:no-repeat}
+
+.p{display:block;fill:none;stroke:var(--c);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+.p .w{fill:#fff}.p .l{fill:var(--l)}.p .m{fill:var(--m)}.p .d{fill:var(--c)}.p .y{fill:var(--y)}.p .n{stroke:none}.p .t{stroke-width:1.5}
+
+/* flashcards */
+.stage{background:var(--c);color:#fff}
+.stage .in{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#card{display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;perspective:1400px;color:var(--ink)}
+#turn{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
+#card.flip #turn{transform:rotateY(180deg)}
+#card.cut #turn{transition:none}
+.face{--r:clamp(56px,9vw,84px);position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:11%;border-radius:4px;text-align:center;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--c),0 0 0 9.5px #fff}
+.face.back{transform:rotateY(180deg)}
+.face .big{font-size:clamp(34px,5vw,50px);line-height:1.05;color:var(--c);font-weight:600;text-wrap:balance}
+.face .zh{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.3}
+.face .zh.x{font-size:clamp(34px,5vw,50px)}
+.face .en{font-size:20px;font-weight:500}
+.face .note{font-size:17px;line-height:1.3;font-weight:500;font-style:italic;margin-top:6px;text-wrap:balance}
+.front .p{width:100%}.back .p{width:44%}
+.side{display:grid;gap:20px;justify-items:start}
+.side h2{color:#fff}
+.side label,.lab{font-size:17px;display:block;margin-bottom:6px}
+.stage .seg button{background:none;color:#fff;border-color:#fff}
+.stage .seg button:hover{background:#ffffff26}
+.stage .seg button[aria-pressed=true]{background:#fff;color:var(--c)}
+.stage .plain{background:none;color:#fff;border-color:#fff}
+.stage .plain:hover{background:#ffffff26}
+.bar{width:100%;height:10px;border:1.5px solid #fff;border-radius:2px}
+.bar i{display:block;height:100%;background:var(--y);transition:width .3s}
+#say{min-height:1.5em}
+
+.words{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:0 28px}
+.words button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1.5px solid var(--l);border-radius:0;padding:8px 2px;text-align:start;color:var(--ink);line-height:1.25}
+.words.np button{grid-template-columns:minmax(0,1fr) auto}.words b{color:var(--c);font-weight:600;font-size:20px}
+.words small{display:block;font-size:16px;font-weight:500}
+.words em{font-size:15px;font-style:normal;color:var(--c)}
+.words em.no{color:var(--och)}
+
+/* fill in */
+.bar2{position:sticky;top:0;z-index:2;background:#fff;padding:12px max(5vw,16px);border-bottom:1.5px solid var(--c)}.bar2 .in{justify-content:space-between}
+html{scroll-padding-top:84px}
+.keys button{padding:0;width:44px;font-size:21px}
+.score{font-size:21px;font-weight:600;color:var(--c)}
+.wall{background:var(--c);padding-block:clamp(16px,3vw,36px)}
+.wall ol{list-style:none;margin:auto;padding:4px;max-width:1180px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--l)}
+.wall li{--r:44px;display:grid;justify-items:center;align-content:start;padding:12px 14px 26px;position:relative}
+.wall .num{font-size:22px;font-weight:700;color:var(--c);line-height:1.2}
+.wall .p{width:min(78%,150px)}
+input{font:inherit;font-weight:600;color:var(--c);background:#fff;border:0;border-bottom:2px solid var(--c);border-radius:0;height:44px;padding:2px 6px;text-align:center}
+input::placeholder{color:#5b6a94;font-weight:500;font-style:italic}
+.wall input{width:100%}
+.msg{font-size:16px;line-height:1.25;min-height:2.5em;font-weight:600;text-align:center;padding-top:5px;text-wrap:balance}
+.ok input{background:var(--l)}
+.no input{border-color:var(--red);color:var(--red)}
+.near input,.shown input{border-color:var(--och);color:var(--och)}
+.ok .msg{color:var(--c)}.no .msg{color:var(--red)}.near .msg,.shown .msg{color:var(--och)}
+
+.list{list-style:none;margin:auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 48px}
+.list li{border-bottom:1.5px solid var(--l);padding:14px 0}
+.list .msg{text-align:start;min-height:1.5em}
+#articles li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center}
+#articles .n{font-size:22px;color:var(--c);font-weight:600;line-height:1.2}
+#articles .n small{font-size:16px;color:var(--ink);font-weight:500;margin-left:6px}
+#articles .seg button{padding:4px 12px;min-width:58px}
+#articles .msg{grid-column:2}
+#articles .ok [aria-pressed=true]::before{content:"✓ "}
+#articles .no [aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#articles .shown [aria-pressed=true]{background:var(--och);border-color:var(--och)}
+#sentences .s{font-size:21px;line-height:1.9}
+#sentences input{width:9em;height:40px;vertical-align:baseline}
+#sentences .z{font-size:16px}
+details{margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;color:var(--c);min-height:44px;display:flex;align-items:center;gap:8px}
+summary::before{content:"+";font-size:24px;width:16px}
+details[open] summary::before{content:"–"}
+#bank{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:19px;color:var(--c);padding-bottom:12px}
+#bank s{color:#5b6a94}
+.cap{display:none;font-size:17px;font-weight:600}
+.hint .cap{display:block}
+#slate{--r:clamp(48px,7vw,72px);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8% 10%;border-radius:4px;text-align:center;color:var(--c);box-shadow:0 0 0 6px #fff,0 0 0 8px var(--c),0 0 0 9.5px #fff}
+#v-numbers .stage .in{align-items:start}#v-numbers .seg button{padding-inline:13px}
+.nd{font-size:clamp(50px,7.4vw,86px);font-weight:600;line-height:1;white-space:nowrap}
+.nw{font-size:clamp(24px,2.9vw,33px);font-weight:600;line-height:1.2;text-wrap:balance}
+textarea{font:inherit;font-size:22px;font-weight:600;line-height:1.35;color:var(--c);background:#fff;border:0;border-radius:3px;width:100%;padding:10px 14px;resize:vertical;display:block}
+textarea[readonly]{background:var(--l)}
+#num-msg{min-height:1.5em;font-size:19px;font-weight:600}
+mark{background:none;color:inherit;text-decoration:underline wavy var(--y) 2px;text-underline-offset:4px}
+#num-log{list-style:none;margin:18px 0 0;padding:0}
+#num-log li{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;border-bottom:1.5px solid var(--l);padding:9px 0}
+#num-log .none{display:block}
+#num-log b{font-size:22px;color:var(--c);font-weight:600;white-space:nowrap}
+#num-log em{font-style:normal;color:var(--c);font-weight:600}#num-log em.no{color:var(--och)}
+.rules{padding-left:1.2em;margin:4px 0 0;max-width:70ch}.rules i{color:var(--c);font-weight:600;font-style:normal}
+#blocks h3{color:var(--c);font-size:21px;font-weight:600;margin:22px 0 4px}
+#blocks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:2px 24px}
+#blocks b{color:var(--c);font-weight:600;display:inline-block;min-width:2em}
+#blocks .odd span{background:#fde7a8}
+.sets{display:flex;flex-wrap:wrap;gap:8px}
+.sets button[aria-pressed=true]{background:var(--c);color:#fff}
+.front .cue{position:absolute;bottom:9%;font-size:24px;font-style:italic;color:var(--c)}.front.has .p{width:88%}
+.cap.on{display:block}
+#tiles{background:none}
+#rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:center}
+#rows .q b{display:block;font-size:23px;line-height:1.25;color:var(--c);font-weight:600}#rows .q.zh{font-size:20px;font-weight:600}#rows .q small{display:block;font-size:16px;font-weight:500}
+#rows input{width:100%}#rows .msg{grid-column:1/-1;text-align:end}
+footer{background:var(--c);color:#fff;font-size:17px}
+
+@media(max-width:1000px){.wall ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px){.wall ol{grid-template-columns:repeat(3,minmax(0,1fr))}.stage .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}}
+@media(max-width:660px){.stage .in{grid-template-columns:minmax(0,1fr)}.stage .in>:first-child{max-width:420px;width:100%;margin:auto}}
+@media(max-width:560px){.wall{padding-inline:8px}.wall ol{grid-template-columns:repeat(2,minmax(0,1fr))}.wall li{padding-inline:10px}.sets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.sets button{grid-column:span 2;padding-inline:4px;line-height:1.2}.sets button:nth-child(n+4){grid-column:span 3}.sets span{display:block;font-size:15px}.bar2 .row{gap:8px}.seg.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.seg.top button{padding-inline:2px;line-height:1.2;font-size:16px}.seg.top [lang=zh-Hant]{display:block;font-size:15px}#num-log li{grid-template-columns:minmax(0,1fr) auto}#num-log li span{grid-row:2;grid-column:1/-1}.side>div:has(.seg){width:100%}.stage .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.stage .seg button,#v-numbers .seg button{padding-inline:4px;font-size:17px;line-height:1.2}#slate{aspect-ratio:16/10}.seg.big{display:grid;width:100%}.seg.big button{margin:0 0 -1.5px;border-radius:0}}
+@media(max-width:660px) and (pointer:coarse){.keys{display:none}.bar2 .row:not(.in){flex:1;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="strip" aria-hidden="true"></div>
+<header class="band"><div class="in">
+  <div><h1 lang="es">Examen de español</h1><p>Vocabulary and numbers up to a million. <span lang="zh-Hant">單字與數字</span></p></div>
+  <nav class="seg top" aria-label="Sections"><button id="nav-flashcards" type="button">Flashcards <span lang="zh-Hant">單字卡</span></button><button id="nav-fill-in" type="button">Fill in <span lang="zh-Hant">填空</span></button><button id="nav-numbers" type="button"><span lang="es">Números</span> <span lang="zh-Hant">數字</span></button></nav>
+</div></header>
+
+<main>
+<div class="band" id="pick" style="padding-block:0 22px"><div class="in"><div class="sets" id="sets" role="group" aria-label="Word group"></div></div></div>
+<section id="v-flashcards" aria-label="Flashcards">
+  <div class="band stage"><div class="in">
+    <div><button id="card" type="button"><span id="turn"><span class="face front az" id="front"></span><span class="face back az" id="back"></span></span></button></div>
+    <div class="side">
+      <div><h2 id="count"></h2><p id="known" style="margin-top:8px"></p></div>
+      <div class="bar" aria-hidden="true"><i id="fillbar"></i></div>
+      <div class="row"><button id="yes" class="go" type="button">I know it</button><button id="no" class="plain" type="button">Still learning</button><button id="hear" class="plain" type="button" hidden>Listen</button></div>
+      <p id="say" role="status">Tap the card to turn it over.</p>
+      <div id="fronts-box"><span class="lab">Front of the card</span><div class="seg" id="fronts"><button type="button" data-f="picture">Picture</button><button type="button" data-f="spanish">Spanish</button><button type="button" data-f="meaning">Meaning</button></div></div>
+      <div><span class="lab">Cards in the pile</span><div class="seg" id="modes"><button type="button" data-m="all">All 20</button><button type="button" data-m="learning">Still learning</button></div></div>
+      <div class="row"><button id="prev" class="plain" type="button">Previous</button><button id="next" class="plain" type="button">Next</button><button id="mix" class="plain" type="button">Shuffle</button></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="in"><h2>All the words</h2><p style="margin-top:8px" id="words-p"></p><ul class="words" id="words"></ul></div></div>
+</section>
+
+<section id="v-fill-in" aria-label="Fill in" hidden>
+  <div class="band" style="padding-block:0 8px"><div class="in">
+    <div class="seg big" id="exs"><button type="button" data-e="pictures">Name the pictures</button><button type="button" data-e="articles">El, la, los, las</button><button type="button" data-e="sentences">Complete the sentences</button></div>
+    <p id="how" style="margin-top:16px"></p><button id="hint" type="button" style="margin-top:12px"></button>
+    </div></div>
+  <div class="bar2"><div class="in row"><div class="row keys" id="keys" role="group" aria-label="Accent keys"></div><div class="row"><span class="score" id="score" role="status"></span><button id="check" class="go" type="button">Check answers</button></div></div>
+  </div></div>
+  <div class="wall band" id="x-pictures"><ol id="pictures"></ol></div>
+  <div class="wall band" id="x-tiles" hidden><ol id="tiles"></ol></div>
+  <div class="band" id="x-rows" style="padding-top:8px" hidden><ol class="list" id="rows"></ol></div>
+  <div class="band" id="x-articles" style="padding-top:8px"><ol class="list" id="articles"></ol></div>
+  <div class="band" id="x-sentences" style="padding-top:8px"><div class="in"><details><summary>Word bank</summary><div id="bank" lang="es"></div></details><ol class="list" id="sentences"></ol></div></div>
+  <div class="band"><div class="in row"><button id="review" class="go" type="button" hidden></button><button id="show" type="button">Show the answers</button><button id="reset" type="button">Start this exercise again</button></div></div>
+</section>
+
+<section id="v-numbers" aria-label="Números" hidden>
+  <div class="band stage"><div class="in">
+    <div id="slate" class="az"></div>
+    <div class="side">
+      <div style="width:100%"><h2 id="num-ask"></h2><p id="num-score" style="margin-top:8px"></p></div>
+      <textarea id="num-in" rows="2" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-labelledby="num-ask" aria-describedby="num-msg"></textarea>
+      <div class="row keys" id="num-keys" role="group" aria-label="Accent keys"></div>
+      <p id="num-msg" role="status"></p>
+      <div class="row"><button id="num-check" class="go" type="button">Check</button><button id="num-show" class="plain" type="button">Show the answer</button><button id="num-hear" class="plain" type="button" hidden>Listen</button></div>
+      <div><span class="lab">How to practise</span><div class="seg" id="num-dirs"><button type="button" data-d="write">Write words</button><button type="button" data-d="read">Write digits</button><button type="button" data-d="hear">Listen</button></div></div>
+      <div><span class="lab">Size of the numbers. Mixed keeps half of them up to 1000.</span><div class="seg" id="num-ranges"><button type="button" data-r="mixed">Mixed</button><button type="button" data-r="low">Up to 1000</button><button type="button" data-r="high">Over 1000</button></div></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="in">
+    <div class="row" style="justify-content:space-between"><h2>Your last numbers</h2><button id="num-retry" class="go" type="button" hidden></button></div>
+    <ul id="num-log"></ul>
+    <details style="margin-top:28px"><summary>How the numbers are built</summary>
+      <ul class="rules">
+        <li>Y only joins tens and units: 42 is <i lang="es">cuarenta y dos</i>, but 402 is <i lang="es">cuatrocientos dos</i>.</li>
+        <li>Cien becomes ciento when a smaller number follows: <i lang="es">ciento dos</i>. Before mil it stays <i lang="es">cien mil</i>.</li>
+        <li>Mil takes no un and no plural: <i lang="es">mil</i>, <i lang="es">cinco mil</i>.</li>
+        <li>Uno shortens before mil: <i lang="es">veintiún mil</i>, <i lang="es">treinta y un mil</i>.</li>
+      </ul>
+      <div id="blocks"></div>
+    </details>
+  </div></div>
+</section>
+
+</main>
+<footer class="band"><div class="in"><p>The desk pictures keep the numbers 1 to 20 from the book. Your progress is remembered in this browser.</p></div></footer>
+<div class="strip" aria-hidden="true"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const tx=(x,y,z,t,s='')=>`<text x="${x}" y="${y}" font-size="${z}" font-family="Ibarra Real Nova,Georgia,serif" style="stroke:none;fill:var(--c);font-weight:700;${s}">${t}</text>`;
+const wave=(x,y,n)=>`<path class="t" d="M${x} ${y}q4-4 8 0${'t8 0'.repeat(n-1)}"/>`;
+const perf=(x,y,w,h,k,j)=>{const a=w/k/4,b=h/j/4,H=s=>`h${s*a}a${a} ${a} 0 0 0 ${s*a*2} 0h${s*a}`,V=s=>`v${s*b}a${b} ${b} 0 0 0 0 ${s*b*2}v${s*b}`;return`M${x} ${y}${H(1).repeat(k)}${V(1).repeat(j)}${H(-1).repeat(k)}${V(-1).repeat(j)}z`};
+
+// n = number in the book's drawing; a = el or la; sg / pl = accepted singular and plural nouns
+const W=[
+{id:'mesa',n:1,a:'la',w:'mesa',sg:['mesa'],pl:['mesas'],zh:'桌子',en:'table, desk',note:'Plural: las mesas',
+ p:`<path class="m" d="M22 60l5 3v28h-5zM76 66h5v20h-5z"/><path class="m" d="M39 72l7-1-3 33h-6zM95 64l7-1 1 31h-6z"/><path class="l" d="M16 50l62-9 28 14-64 11z"/><path class="m" d="M16 50l26 16v7L16 57z"/><path class="y" d="M42 66l64-11v7L42 73z"/>`},
+{id:'postal',n:2,a:'la',w:'postal',sg:['postal'],pl:['postales'],zh:'明信片',en:'postcard',note:'Feminine, although it doesn’t end in -a. Plural: las postales',
+ p:`<g transform="rotate(8 70 44)"><rect class="w" x="34" y="12" width="76" height="52" rx="2"/><rect class="l t" x="38" y="16" width="68" height="44"/><circle class="y t" cx="88" cy="29" r="7"/><path class="m t" d="M38 40q5.500-5 11 0t11 0 11 0 11 0 12 0 12 0v20H38z"/></g><g transform="rotate(-6 54 78)"><rect class="w" x="10" y="50" width="90" height="56" rx="2"/><path d="M57 57v42"/><rect class="y" x="80" y="56" width="14" height="16"/>${wave(17,63,4)}${wave(17,73,4)}${wave(17,83,4)}${wave(17,93,2)}<path class="t" d="M64 80h29M64 88h29M64 96h17"/></g>`},
+{id:'lampara',n:3,a:'la',w:'lámpara',sg:['lámpara'],pl:['lámparas'],zh:'檯燈',en:'lamp',note:'Written accent on the first a: lám-pa-ra',
+ p:`<path class="y n" d="M65 55l33-8 12 38H58z" opacity=".55"/><path stroke-width="5" d="M42 94L28 60l40-32"/><circle class="y" cx="28" cy="60" r="5"/><path class="m" d="M66 25l13-4 21 25-37 10z"/><path class="d" d="M64 21l12-4 4 6-14 5z"/><path class="m" d="M22 100q0-10 20-10t20 10z"/>`},
+{id:'bolso',n:4,a:'el',w:'bolso',sg:['bolso'],pl:['bolsos'],zh:'手提包',en:'handbag',note:'El bolso is a handbag; la bolsa is a carrier bag',
+ p:`<path stroke-width="5" d="M42 56C40 8 80 8 78 56"/><path class="l" d="M27 60q2-9 13-9h40q11 0 13 9l8 31q1 9-9 9H28q-10 0-9-9z"/><path class="m" d="M27 60q2-9 13-9h40q11 0 13 9l2 8q-35 17-70 0z"/><rect class="y" x="53" y="66" width="14" height="16" rx="3"/><path d="M60 72v4"/>`},
+{id:'ordenador',n:5,a:'el',w:'ordenador',sg:['ordenador'],pl:['ordenadores'],zh:'電腦',en:'computer',note:'Used in Spain; in Latin America, la computadora',
+ p:`<rect class="d" x="28" y="24" width="64" height="46" rx="3"/><rect class="l" x="33" y="29" width="54" height="36"/><path class="w n" d="M37 61l20-28h12L49 61z" opacity=".7"/><path class="w" d="M28 72h64l14 20H14z"/><path class="t" d="M32 77h56M29 81h62M26 85h68"/><path class="m" d="M14 92h92v5H14z"/><path class="y" d="M50 87h20l1 4H49z"/>`},
+{id:'mapa',n:6,a:'el',w:'mapa',sg:['mapa'],pl:['mapas'],zh:'地圖',en:'map',note:'Careful: it ends in -a but it is masculine',
+ p:`<path class="l" d="M16 36l29-9v61l-29 9zM75 36l29-9v61l-29 9z"/><path class="m" d="M45 27l30 9v61l-30-9z"/><path class="y t" d="M27 50q9-10 18-5t17 0 18 6 13 1q-1 12-9 15t-9 12-15 3-15-7-14-4-4-21z"/><path class="t" d="M45 27v61M75 36v61"/><path d="M34 60l8 5M50 66l8-1M65 62l6-4"/><path d="M78 52l7 7M85 52l-7 7"/>`},
+{id:'diccionario',n:7,a:'el',w:'diccionario',sg:['diccionario'],pl:['diccionarios'],zh:'字典',en:'dictionary',note:'Plural: los diccionarios',
+ p:`<path class="w" d="M26 26l9-8h58v74l-9 10z"/><path class="t" d="M29 23h58M87 24v73M90 21v73"/><rect class="m" x="26" y="26" width="58" height="76" rx="2"/><path class="d" d="M26 26h9v76h-9z"/><path class="y" d="M42 40h35v36H42z"/>${tx(59.5,63,14,'A–Z','text-anchor:middle')}`},
+{id:'periodico',n:8,a:'el',w:'periódico',sg:['periódico'],pl:['periódicos'],zh:'報紙',en:'newspaper',note:'Written accent on the o: pe-rió-di-co',
+ p:`<path class="l" d="M88 34h14v60q0 8-7 8t-7-8z"/><path class="w" d="M18 20h70v74q0 8 7 8H26q-8 0-8-8z"/><rect class="d" x="25" y="27" width="56" height="10"/><rect class="y" x="25" y="44" width="27" height="22"/><path class="m t" d="M25 66l9-12 7 7 4-4 7 9z"/><path class="t" d="M58 46h23M58 52h23M58 58h23M58 64h23M25 74h56M25 80h56M25 86h56M25 92h36"/>`},
+{id:'boligrafos',n:9,a:'el',w:'bolígrafo',sg:['bolígrafo'],pl:['bolígrafos'],zh:'原子筆',en:'ballpoint pen',note:'Accent on the i. Plural: los bolígrafos',
+ p:`<g transform="rotate(40 60 60)"><rect class="m" x="56" y="5" width="8" height="10" rx="2"/><rect class="y" x="51" y="34" width="18" height="52"/><rect class="d" x="51" y="14" width="18" height="22" rx="3"/><path d="M75 19v28M69 19h6"/><path class="l" d="M51 74h18v12H51z"/><path class="m" d="M51 86h18l-6 16h-6z"/><path class="d" d="M58 102h4l-2 6z"/></g><path d="M29 98q8 9 15 1t15 0 15 0 16-1"/>`},
+{id:'libros',n:10,a:'el',w:'libro',sg:['libro'],pl:['libros'],zh:'書',en:'book',note:'Plural: los libros',
+ p:`<path class="m" d="M11 35q26-9 49 4 23-13 49-4v64q-26-8-49 4-23-12-49-4z"/><path class="w" d="M17 28q24-8 43 6v61q-19-13-43-6z"/><path class="w" d="M103 28q-24-8-43 6v61q19-13 43-6z"/><path class="t" d="M25 40q14-4 27 3M25 50q14-4 27 3M25 60q14-4 27 3M25 70q14-4 27 3M95 60q-14-4-27 3M95 70q-14-4-27 3M95 80q-14-4-27 3M25 80q14-4 27 3"/><path class="y t" d="M68 37q14-5 27-2v14q-14-3-27 2z"/>`},
+{id:'agenda',n:11,a:'la',w:'agenda',sg:['agenda'],pl:['agendas'],zh:'行事曆本',en:'diary, planner',note:'For writing down dates and appointments',
+ p:`<path class="y" d="M54 92h10v18l-5-5-5 5z"/><path class="w" d="M30 22h60v76H30z"/><path class="l" d="M86 30h12v11H86zM86 45h12v11H86zM86 60h12v11H86z"/><rect class="d" x="24" y="14" width="62" height="84" rx="4"/>${tx(55,29,14,'2027','text-anchor:middle;fill:#fff')}<rect class="w" x="33" y="36" width="44" height="44"/><path class="m" d="M33 36h44v10H33z"/><path class="t" d="M44 46v34M55 46v34M66 46v34M33 57h44M33 68h44"/><path class="y n" d="M56 58h9v9h-9z"/>`},
+{id:'cartas',n:12,a:'la',w:'carta',sg:['carta'],pl:['cartas'],zh:'信',en:'letter',note:'La carta is what you write; el sobre is what you put it in',
+ p:`<g transform="rotate(-4 60 60)"><path class="m" d="M27 14h72v98H27z"/><path class="w" d="M21 8h72v98H21z"/><text x="28" y="25" font-size="11" textLength="54" lengthAdjust="spacingAndGlyphs" font-family="Ibarra Real Nova,Georgia,serif" style="stroke:none;fill:var(--c);font-weight:700;font-style:italic">Querida Ana:</text>${wave(28,37,7)}${wave(28,48,7)}${wave(28,59,7)}${wave(28,70,7)}${wave(28,81,4)}<text x="38" y="98" font-size="11" textLength="50" lengthAdjust="spacingAndGlyphs" font-family="Ibarra Real Nova,Georgia,serif" style="stroke:none;fill:var(--c);font-weight:700;font-style:italic">Un beso, Leo</text></g>`},
+{id:'sellos',n:13,a:'el',w:'sello',sg:['sello'],pl:['sellos'],zh:'郵票',en:'stamp',note:'You stick el sello on el sobre',
+ p:`<path class="w" d="${perf(22,12,76,96,7,9)}"/><rect class="l" x="32" y="22" width="56" height="76"/><path class="m" d="M42 80V48h6v6h7v-6h10v6h7v-6h6v32z"/><path class="d" d="M55 80V69q5-7 10 0v11z"/><circle class="y t" cx="78" cy="34" r="6"/>${tx(36,37,13,'1 €')}${tx(60,93,11,'ESPAÑA','text-anchor:middle')}`},
+{id:'sobres',n:14,a:'el',w:'sobre',sg:['sobre'],pl:['sobres'],zh:'信封',en:'envelope',note:'El sobre is the envelope; la carta goes inside it',
+ p:`<rect class="w" x="10" y="28" width="100" height="68" rx="3"/><path d="M12 94l37-33M108 94L71 61"/><path class="l" d="M11 29l49 45 49-45z"/><circle class="y" cx="60" cy="69" r="9"/>`},
+{id:'hoja',n:15,a:'la',w:'hoja de papel',sg:['hoja de papel','hoja'],pl:['hojas de papel','hojas'],zh:'一張紙',en:'sheet of paper',note:'La hoja on its own is fine. It also means leaf',
+ p:`<g transform="rotate(4 60 60)"><path class="m" d="M32 16h50l16 16v80H32z"/><path class="w" d="M25 9h50l16 16v80H25z"/><path class="y" d="M75 9v16h16z"/>${tx(58,68,26,'A4','text-anchor:middle;fill:var(--m)')}</g>`},
+{id:'llaves',n:16,a:'la',w:'llave',sg:['llave'],pl:['llaves'],zh:'鑰匙',en:'key',note:'Ends in -e, feminine. Plural: las llaves',
+ p:`<g transform="rotate(38 60 60)"><path class="y" d="M65 78h14v8h-7v6h7v11H65z"/><rect class="y" x="54" y="46" width="12" height="64" rx="3"/><circle class="y" cx="60" cy="29" r="22"/><circle class="w" cx="60" cy="24" r="8"/></g>`},
+{id:'movil',n:17,a:'el',w:'teléfono móvil',sg:['teléfono móvil','móvil'],pl:['teléfonos móviles','móviles'],zh:'手機',en:'mobile phone',note:'Often just el móvil; in Latin America, el celular',
+ p:`<g transform="rotate(8 60 60)"><rect class="d" x="35" y="12" width="50" height="96" rx="8"/><rect class="l" x="40" y="22" width="40" height="70"/><path class="w t" d="M53 17h14"/><circle class="w t" cx="60" cy="100" r="4"/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect class="${'ywm'[(r+c)%3]} t" x="${44+c*12}" y="${27+r*13}" width="8" height="8" rx="2"/>`).join('')).join('')}<path class="m t" d="M40 81h40v11H40z"/></g>`},
+{id:'cuaderno',n:18,a:'el',w:'cuaderno',sg:['cuaderno'],pl:['cuadernos'],zh:'筆記本',en:'notebook',note:'Plural: los cuadernos',
+ p:`<path class="w" d="M36 22h60v82H36z"/><rect class="m" x="30" y="16" width="62" height="84" rx="3"/><rect class="w" x="46" y="30" width="36" height="22"/><path class="t" d="M51 38h26M51 45h18"/><path class="y" d="M42 78h50v9H42z"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M37 ${24+i*11}h-9a3.500 3.500 0 0 0 0 6h4"/><circle class="w t" cx="37" cy="${25+i*11}" r="2"/>`).join('')}`},
+{id:'goma',n:19,a:'la',w:'goma (de borrar)',sg:['goma','goma de borrar'],pl:['gomas','gomas de borrar'],zh:'橡皮擦',en:'eraser, rubber',note:'In class, la goma is enough',
+ p:`<path class="t" d="M16 96q6-9 12 0t12 0 10-3"/><path class="t" stroke-dasharray="3 5" d="M56 95h26"/><g transform="rotate(-24 60 60)"><path class="l" d="M20 50l10-10h72l-10 10z"/><path class="m" d="M92 50l10-10v26l-10 12z"/><path class="w" d="M20 50h72v28H26q-6 0-6-6z"/><path class="d" d="M46 50h46v28H46z"/><path class="m" d="M46 50l10-10h46l-10 10z"/><path class="y" d="M54 58h30v12H54z"/></g><path class="d n" d="M60 88h4v3h-4zM70 86h3v3h-3zM80 90h4v3h-4z"/>`},
+{id:'silla',n:20,a:'la',w:'silla',sg:['silla'],pl:['sillas'],zh:'椅子',en:'chair',note:'Plural: las sillas',
+ p:`<path class="m" d="M39 68h6v28h-6zM75 68h6v28h-6z"/><path class="l" d="M34 18q26-9 52 0l-4 46H38z"/><path class="m" d="M44 26q16-5 32 0l-1 10q-15-4-30 0zM46 44q14-4 28 0l-1 9q-13-3-26 0z"/><path class="y" d="M35 62h50l11 14H24z"/><path class="m" d="M24 76h72v6H24z"/><path class="m" d="M27 82h7l-1 26h-6zM86 82h7v26h-6z"/>`}
+];
+// id, sentence, Chinese, 1 when the answer is plural. The blank is article + noun.
+const SEN=[
+['mapa','Busco España en ___.','我在地圖上找西班牙。'],
+['sobres','Meto la carta en ___.','我把信放進信封裡。'],
+['llaves','¿Dónde están ___ de casa?','家裡的鑰匙（複數）在哪裡？',1],
+['mesa','El ordenador está en ___.','電腦在桌子上。'],
+['periodico','Mi abuelo lee las noticias en ___.','我爺爺看報紙上的新聞。'],
+['hoja','Escribe tu nombre en ___.','把你的名字寫在那張紙上。'],
+['sellos','Pego ___ en el sobre.','我把郵票貼在信封上。'],
+['silla','Me siento en ___.','我坐在椅子上。'],
+['diccionario','No conozco esta palabra; la busco en ___.','我不認識這個字，我查字典。'],
+['bolso','Mi madre lleva el móvil en ___.','我媽媽把手機放在手提包裡。'],
+['libros','___ son de la biblioteca.','這些書是圖書館的。',1],
+['boligrafos','Escribo con ___ azul.','我用那支藍色的原子筆寫字。'],
+['postal','En ___ hay una foto de la playa.','明信片上有一張海灘的照片。'],
+['goma','Está mal escrito. ¿Me dejas ___?','寫錯了。可以借我橡皮擦嗎？'],
+['ordenador','Escribo un correo electrónico en ___.','我用電腦寫一封電子郵件。'],
+['cartas','___ son para ti.','這些信是給你的。',1],
+['agenda','Apunto la fecha del examen en ___.','我把考試日期記在行事曆本裡。'],
+['lampara','Por la noche enciendo ___.','晚上我打開檯燈。'],
+['cuaderno','Hago los ejercicios en ___.','我在筆記本上寫練習。'],
+['movil','Llamo a mi amigo con ___.','我用手機打電話給我朋友。']
+];
+const by=Object.fromEntries(W.map(w=>[w.id,w])),PL={el:'los',la:'las'},ART=['el','la','los','las'];
+/* ---------- more word sets ---------- */
+// small people for the family pictures: g = m or f, k = t (the word asked for) or o (someone else)
+const who=(x,y,g,k,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" ${k==='o'?'style="stroke:var(--m)"':''}>${g==='f'?`<path class="${k==='t'?'d':'l'}" d="M-13 13V-2Q-13-15 0-15Q13-15 13-2V13z"/>`:''}<path class="${k==='t'?'d':'w'}" d="M-16 28Q-15 14 0 14Q15 14 16 28z"/><circle class="w" r="10.5"/>${g==='f'?`<path class="${k==='t'?'d':'l'}" d="M-10.5-1Q-3-3 1-9Q4-3 10.5-1Q9-12 0-12Q-9-12-10.5-1z"/>`:`<path class="${k==='t'?'d':'l'}" d="M-10.5-2Q-11-13 0-13Q11-13 10.5-2Q7-7 0-7Q-7-7-10.5-2z"/>`}<path class="t" d="M-3.5 1.5v1M3.5 1.5v1M-3 5.5q3 2.5 6 0"/></g>`;
+const yo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle class="y" r="14"/>${`<text y="5.5" text-anchor="middle" font-size="17" font-family="Ibarra Real Nova,Georgia,serif" style="stroke:none;fill:var(--ink);font-weight:700">yo</text>`}</g>`;
+const ln=d=>`<path class="t" style="stroke:var(--m)" d="${d}"/>`;
+const tk=(g,x)=>g===x?'t':'o';
+const FAM={
+parent:g=>ln('M34 36H86M60 36V84')+who(30,32,'m',tk(g,'m'),1.15)+who(90,32,'f',tk(g,'f'),1.15)+yo(60,96),
+grand:g=>ln('M34 24H86M60 24V52M60 74V94')+who(32,22,'m',tk(g,'m'))+who(88,22,'f',tk(g,'f'))+who(60,62,'m','o',.62)+yo(60,103,.9),
+sib:g=>ln('M44 20H76M60 20V56M30 72V56H90V80')+who(42,18,'m','o',.62)+who(78,18,'f','o',.62)+who(30,82,g,'t',1.15)+yo(90,86),
+uncle:g=>ln('M46 16H74M60 16V38M30 50V38H90V50M90 66V92')+who(45,14,'m','o',.55)+who(75,14,'f','o',.55)+who(30,60,g,'t',1.15)+who(90,56,'m','o',.62)+yo(90,102,.95),
+cousin:g=>ln('M46 14H74M60 14V32M30 42V32H90V42M30 60V80M90 60V84')+who(45,12,'m','o',.5)+who(75,12,'f','o',.5)+who(30,50,'m','o',.6)+who(90,50,'f','o',.6)+who(30,90,g,'t',1.1)+yo(90,96),
+child:g=>ln('M60 40V72')+yo(60,26,1.15)+who(60,86,g,'t',1.15),
+nephew:g=>ln('M46 14H74M60 14V32M30 42V32H90V44M30 62V80')+who(45,12,'m','o',.5)+who(75,12,'f','o',.5)+who(30,50,'f','o',.62)+yo(90,56)+who(30,90,g,'t',1.1),
+grandchild:g=>ln('M60 30V46M60 66V82')+yo(60,18)+who(60,54,'m','o',.62)+who(60,93,g,'t',1),
+spouse:g=>yo(26,64,1.15)+who(94,60,g,'t',1.15)+`<g fill="none" style="stroke:var(--y);stroke-width:4"><circle cx="54" cy="60" r="9"/><circle cx="66" cy="60" r="9"/></g>`,
+partner:g=>yo(26,64,1.15)+who(94,60,g,'t',1.15)+`<path class="y" d="M60 74C44 62 48 48 54 48Q59 48 60 54Q61 48 66 48C72 48 76 62 60 74z"/>`};
+
+// faces for the descriptions
+const HAIR={
+short:c=>['',`<path class="${c}" d="M32 60Q26 24 60 23Q94 24 88 60Q85 46 74 42Q60 47 46 42Q35 46 32 60z"/>`],
+long:c=>[`<path class="${c}" d="M26 106V52Q26 18 60 18Q94 18 94 52V106Q86 112 78 106V60H42V106Q34 112 26 106z"/>`,`<path class="${c}" d="M33 58Q35 30 60 28Q85 30 87 58Q74 48 62 32Q48 48 33 58z"/>`],
+straight:c=>[`<path class="${c}" d="M28 92V50Q28 18 60 18Q92 18 92 50V92H78V60H42V92z"/><path class="t" d="M33 88V56M38 88V60M82 88V60M87 88V56"/>`,`<path class="${c}" d="M34 54V46Q38 28 60 28Q82 28 86 46V54z"/><path class="t" d="M44 52V38M52 52V34M60 52V33M68 52V34M76 52V38"/>`],
+curly:c=>[[[30,58],[27,46],[32,34],[42,25],[54,20],[67,20],[79,25],[88,34],[93,46],[90,58],[30,70],[90,70]].map(([x,y])=>`<circle class="${c}" cx="${x}" cy="${y}" r="9"/>`).join(''),[[40,42],[50,36],[61,34],[72,37],[81,43]].map(([x,y])=>`<circle class="${c}" cx="${x}" cy="${y}" r="7"/><path class="t" d="M${x-3} ${y}a3 3 0 1 1 3 3"/>`).join('')],
+none:()=>['','']};
+const EYES='<path class="t" d="M44 55q5-4 10 0M66 55q5-4 10 0"/><circle class="d n" cx="49" cy="62" r="2.8"/><circle class="d n" cx="71" cy="62" r="2.8"/>',NOSE='<path class="t" d="M60 63l-3 10h5"/>',SMILE='<path d="M50 83q10 7 20 0"/>';
+const face=(h,c='l',x='',eyes=EYES,mouth=SMILE)=>{const[a,b]=HAIR[h](c);return a+'<ellipse class="w" cx="60" cy="65" rx="27" ry="34"/>'+b+eyes+NOSE+mouth+x};
+const arrow=(y1,y2)=>`<path style="stroke:#d18f00;stroke-width:3.5" d="M106 ${y1}V${y2}M100 ${y1+7}l6-7 6 7M100 ${y2-7}l6 7 6-7"/>`;
+const eyesOf=c=>[30,90].map(x=>`<path class="w" d="M${x-25} 60Q${x} 34 ${x+25} 60Q${x} 86 ${x-25} 60z"/><circle cx="${x}" cy="60" r="12.5" style="fill:${c};stroke-width:1.5"/><circle class="n" cx="${x}" cy="60" r="5" style="fill:#0b1024"/><circle class="w n" cx="${x+4}" cy="56" r="2.5"/><path class="t" d="M${x-20} 38Q${x} 26 ${x+20} 38"/>`).join('');
+const body=(x,top,w,h,k)=>{const r=h*.13,b=top+r*2;return`<g ${k?'':'opacity=".3"'}><path d="M${x-w*.45} ${top+h*.78}V${top+h}h-4M${x+w*.45} ${top+h*.78}V${top+h}h4"/><ellipse class="${k?'d':'l'}" cx="${x}" cy="${b+h*.29}" rx="${w}" ry="${h*.31}"/><circle class="w" cx="${x}" cy="${top+r}" r="${r}"/><path class="t" d="M${x-3} ${top+r-1}v1M${x+3} ${top+r-1}v1M${x-3} ${top+r+4}q3 2 6 0"/></g>`};
+const FLOOR='<path class="t" d="M6 113H114"/>';
+const two=(a,b,k)=>[a,b].map((p,i)=>`<g transform="translate(${i?57.6:-1.2} 27) scale(.54)" ${i===k?'':'opacity=".28"'}>${i===k?'<circle class="y n" cx="60" cy="62" r="53"/>':''}${p}</g>`).join('');
+const YOUNG=face('short','d'),OLD=face('none','l','<path class="l" d="M33 66Q24 58 30 46Q36 46 35 56zM87 66Q96 58 90 46Q84 46 85 56z"/><path class="t" d="M46 42q14-4 28 0M48 48q12-3 24 0M40 70q5 4 11 2M80 70q-5 4-11 2M46 78l-3 8M74 78l3 8"/>',EYES,'<path d="M50 87q10-4 20 0"/>');
+const NICE=face('short','d','<path class="y t" d="M100 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM16 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',EYES,'<path class="w" d="M47 81q13 14 26 0z"/>');
+const UGLY=face('none','l','<path d="M40 34l-4-9M50 31l-2-10M62 30l3-9M74 33l6-8"/><circle class="m t" cx="42" cy="78" r="3.5"/><path class="t" d="M41 74v-3M43 74l1-3"/>','<path d="M40 54l14 5M80 52l-14 3"/><circle class="w" cx="48" cy="65" r="6"/><circle class="w" cx="72" cy="62" r="4"/><circle class="d n" cx="50" cy="66" r="2"/><circle class="d n" cx="71" cy="62" r="1.5"/>','<path class="w" d="M46 88Q60 78 75 86L70 92Q60 86 50 93z"/><path class="t" d="M56 84v5M65 83v5"/>');
+
+const adj=(id,w,f,zh,en,p,c)=>({id:'l-'+id,a:'',w,ok:[w],near:[f],nm:`Right word. This is a man, so ${w}.`,cue:'es …',zh,en,note:w===f?'Same for men and women':`For a woman: ${f}`,p,c});
+const has=(id,a,w,cue,ok,near,nm,zh,en,note,p)=>({id:'l-'+id,a,w,ok:[w,...ok],near,nm,cue,zh,en,note,p});
+const hairW=(x,zh,en,p,note)=>has('pelo-'+x,'el','pelo '+x,'pelo …',[x],[x.slice(0,-1)+'a','pelo '+x.slice(0,-1)+'a','pelo'],`Nearly. Pelo is masculine: pelo ${x}.`,zh,en,note,p);
+const eyeW=(x,zh,en,c,note,near)=>has('ojos-'+x,'los','ojos '+x,'ojos …',[x],[near,'ojos '+near,'ojos'],`Nearly. Ojos is plural: ojos ${x}.`,zh,en,note,eyesOf(c));
+const kin=(k,m,f,zm,zf,em,ef,nm,nf,om=[],of=[])=>[['m','el',m,zm,em,nm,om],['f','la',f,zf,ef,nf,of]].map(([g,a,w,zh,en,note,o])=>({id:'f-'+w,a,w,ok:[w,...o],near:[w+(/r$/.test(w)?'es':'s')],nm:'Nearly. Make it singular.',zh,en,note,p:FAM[k](g)}));
+const trait=(w,f,zh,en,note)=>({id:'c-'+w,a:'',w,ok:[w,f],near:[],zh,en,note:note||(w===f?'Same for men and women':`Feminine: ${f}`)});
+const opp=(w,o,zh,oz,note,ok=[],near=[],nm='')=>({id:'o-'+w,a:'',w,o,ok:[o,...ok],near,nm,zh,oz,note});
+const SETS={
+desk:{zh:'書桌',t:'Desk',l:W,front:1},
+family:{zh:'家人',t:'Family',front:1,list:'Yellow is you (yo). The person in blue is the word.',how:'Yellow is you (yo). Write el or la and the word for the person in blue. Two rings mean married, a heart means going out together.',l:[
+...kin('parent','padre','madre','爸爸','媽媽','father','mother','Los padres means both parents','Ends in -e but it is feminine'),
+...kin('spouse','marido','mujer','丈夫、先生','太太','husband','wife','The same person as el esposo','Mujer also means woman. The same person as la esposa',['esposo'],['esposa']),
+...kin('spouse','esposo','esposa','丈夫、先生','太太','husband, spouse','wife, spouse','In Spain people more often say el marido','In Spain people more often say la mujer',['marido'],['mujer']),
+...kin('child','hijo','hija','兒子','女兒','son','daughter','Los hijos means sons, or sons and daughters','The h is silent'),
+...kin('sib','hermano','hermana','兄弟','姊妹','brother','sister','Older or younger: el mayor, el pequeño','Older or younger: la mayor, la pequeña'),
+...kin('uncle','tío','tía','叔叔、伯伯、舅舅','阿姨、姑姑','uncle','aunt','Written accent on the i','Written accent on the i'),
+...kin('nephew','sobrino','sobrina','姪子、外甥','姪女、外甥女','nephew','niece','Your brother’s or sister’s son','Your brother’s or sister’s daughter'),
+...kin('grand','abuelo','abuela','爺爺、外公','奶奶、外婆','grandfather','grandmother','Los abuelos means both grandparents','Plural: las abuelas'),
+...kin('grandchild','nieto','nieta','孫子','孫女','grandson','granddaughter','The son of your son or daughter','The daughter of your son or daughter'),
+...kin('cousin','primo','prima','堂兄弟、表兄弟','堂姊妹、表姊妹','cousin (male)','cousin (female)','Your uncle’s or aunt’s son','Your uncle’s or aunt’s daughter'),
+...kin('partner','novio','novia','男朋友','女朋友','boyfriend','girlfriend','At a wedding, el novio is the groom','At a wedding, la novia is the bride')]},
+looks:{zh:'外表',t:'Looks',front:1,list:'From “Descripción de personas” in your book.',how:'Write the word for what the picture shows. The start of the phrase is there to help. Everyone here is a man, so use the masculine form.',l:[
+adj('gordo','gordo','gorda','胖的','fat',body(40,8,25,104,1)+body(92,8,9,104,0)+FLOOR),
+adj('delgado','delgado','delgada','瘦的','thin',body(36,8,25,104,0)+body(90,8,9,104,1)+FLOOR),
+adj('moreno','moreno','morena','深色頭髮的','dark-haired',face('short','d')),
+adj('rubio','rubio','rubia','金髮的','fair-haired, blond',face('short','y')),
+adj('guapo','guapo','guapa','好看的、帥的','good-looking',two(NICE,UGLY,0),1),
+adj('feo','feo','fea','醜的','ugly',two(NICE,UGLY,1),1),
+adj('alto','alto','alta','高的','tall',body(38,6,15,106,1)+body(90,56,11,56,0)+FLOOR),
+adj('bajo','bajo','baja','矮的','short (person)',body(32,6,15,106,0)+body(88,56,11,56,1)+FLOOR),
+adj('joven','joven','joven','年輕的','young',two(YOUNG,OLD,0)),
+adj('viejo','viejo','vieja','老的','old',two(YOUNG,OLD,1)),
+has('bigote','el','bigote','tiene …',[],['bigotes'],'Nearly. One moustache: bigote.','八字鬍','moustache','Ends in -e, masculine',face('short','l','<path class="d" d="M60 78q-7-5-16 0q-5 3-9 0q3 9 14 7q8-1 11-4q3 3 11 4q11 2 14-7q-4 3-9 0q-9-5-16 0z"/>',EYES,'<path class="t" d="M54 91q6 3 12 0"/>')),
+has('barba','la','barba','tiene …',[],['barbas'],'Nearly. One beard: barba.','鬍子（下巴）','beard','La barba is on the chin, el bigote is under the nose',face('short','l','',EYES,'<path class="d" d="M33 66Q32 104 60 107Q88 104 87 66Q83 79 72 78Q60 74 48 78Q37 79 33 66z"/><path class="w t" d="M50 86q10 7 20 0q-10-4-20 0z"/>')),
+has('gafas','las','gafas','lleva …',[],['gafa'],'Nearly. It is always plural here: gafas.','眼鏡','glasses','Always plural: las gafas','<path style="stroke-width:4" d="M52 60q8-8 16 0M12 56L4 44M108 56l8-12"/><g style="stroke-width:4"><circle class="l" cx="32" cy="64" r="21"/><circle class="l" cx="88" cy="64" r="21"/></g><path class="t" d="M22 60l8-8M78 60l8-8"/>'),
+{...adj('calvo','calvo','calva','禿頭的','bald',face('none','l','<path class="l" d="M33 66Q27 62 31 52Q36 53 35 60zM87 66Q93 62 89 52Q84 53 85 60z"/><path style="stroke:var(--y);stroke-width:4" d="M48 41q5-5 12-5M22 26l7 7M60 12v9M98 26l-7 7"/>'))},
+hairW('corto','短髮','short hair',face('short','l')+arrow(20,56),'Es corto: short things. Es bajo: short people'),
+hairW('largo','長髮','long hair',face('long','l')+arrow(18,108),'Careful: largo means long, not large'),
+hairW('rizado','捲髮','curly hair',face('curly','l'),'The opposite of liso'),
+hairW('liso','直髮','straight hair',face('straight','l'),'The opposite of rizado'),
+eyeW('negros','黑眼睛','black eyes','#20242e','One eye: el ojo negro','negro'),
+eyeW('azules','藍眼睛','blue eyes','#3f8fe8','Azul adds -es in the plural','azul'),
+eyeW('marrones','棕色眼睛','brown eyes','#8a5226','Marrón loses its accent in the plural','marrón'),
+eyeW('verdes','綠眼睛','green eyes','#3c9a56','The same for masculine and feminine','verde')]},
+character:{zh:'個性',t:'Character',list:'From exercise 15a in your book.',how:'Write the Spanish word. The masculine or the feminine form is fine.',l:[
+trait('inteligente','inteligente','聰明的','intelligent'),
+trait('tonto','tonta','笨的','silly, stupid'),
+trait('tímido','tímida','害羞的','shy'),
+trait('simpático','simpática','親切的、討人喜歡的','nice, friendly','Feminine: simpática. It does not mean sympathetic'),
+trait('gracioso','graciosa','好笑的、風趣的','funny'),
+trait('alegre','alegre','開朗的','cheerful'),
+trait('antipático','antipática','不友善的、討人厭的','unpleasant, unfriendly'),
+trait('serio','seria','嚴肅的、認真的','serious'),
+trait('sociable','sociable','善於交際的','sociable, outgoing'),
+trait('trabajador','trabajadora','勤勞的','hard-working')]},
+opposites:{zh:'反義詞',t:'Opposites',list:'From exercise 4a in your book.',how:'Write the opposite. If the word is plural or feminine, the opposite must be too.',l:[
+opp('viejos','jóvenes','老的（複數）','年輕的（複數）','One person: joven, without an accent',[],['joven'],'Right idea. Viejos is plural, so jóvenes.'),
+opp('sí','no','是','不是','Sí needs its accent'),
+opp('bien','mal','好','不好','Not bueno and malo: those go with nouns',[],['malo','mala'],'Nearly. Bien goes with mal.'),
+opp('grande','pequeño','大的','小的','Feminine: pequeña',['pequeña'],['pequeños','pequeñas'],'Right idea. Grande is singular.'),
+opp('inteligentes','tontos','聰明的（複數）','笨的（複數）','Only women: tontas',['tontas'],['tonto','tonta'],'Right idea. Inteligentes is plural, so tontos.'),
+opp('hombre','mujer','男人','女人','El hombre, la mujer',['la mujer'],['mujeres'],'Right idea. Hombre is singular.'),
+opp('corto','largo','短的','長的','For people’s height: alto and bajo',[],['larga','largos','largas'],'Right idea. Match corto: largo.'),
+opp('simpática','antipática','親切的（女）','不友善的（女）','Masculine: simpático, antipático',[],['antipático','antipáticos','antipáticas'],'Right idea. Simpática is feminine, so antipática.'),
+opp('guapo','feo','好看的','醜的','Feminine: guapa, fea',[],['fea','feos','feas'],'Right idea. Match guapo: feo.'),
+opp('delgadas','gordas','瘦的（女，複數）','胖的（女，複數）','One woman: delgada, gorda',[],['gorda','gordo','gordos'],'Right idea. Delgadas is feminine plural, so gordas.'),
+opp('casado','soltero','已婚的','單身的','Feminine: casada, soltera',[],['soltera','solteros','solteras'],'Right idea. Match casado: soltero.'),
+opp('menos','más','較少','較多','Más needs its accent; mas without one means but'),
+opp('rápido','lento','快的','慢的','Feminine: rápida, lenta',['despacio'],['lenta','lentos','lentas'],'Right idea. Match rápido: lento.'),
+opp('seria','graciosa','嚴肅的（女）','好笑的（女）','Masculine: serio, gracioso',['divertida','alegre'],['gracioso','graciosos','graciosas'],'Right idea. Seria is feminine, so graciosa.'),
+opp('menor','mayor','較小的、年紀較小的','較大的、年紀較大的','Mi hermano mayor: my older brother',[],['mayores'],'Right idea. Menor is singular.')]}
+};
+const NEW=['family','looks','character','opposites'];
+for(const k of NEW)for(const w of SETS[k].l)by[w.id]=w;
+const ws=()=>SETS[S.set].l,exn=()=>S.set==='desk'?S.ex:S.set,wl=ex=>SETS[ex]?SETS[ex].l:W,tt=w=>(w.a?w.a+' ':'')+w.w;
+const pic=w=>`<svg class="p" viewBox="0 0 120 120" aria-hidden="true">${w.p}</svg>`;
+const KEY='es-desk-v1',EX=['pictures','articles','sentences',...NEW];
+const HOW={pictures:'Write el or la and the word, such as la mesa. The numbers match the drawing in your book. Press Enter to check one answer and move on.',articles:'Choose the article for each word. Most are singular, a few are plural, and every new round is different.',sentences:'Write the missing article and word together, such as la casa. These sentences are extra practice, not from your book.'};
+let S={ver:2,set:'desk',ords:{},hint:false,plu:[],arts:[],num:{dir:'write',range:'mixed',n:0,val:'',tries:0,done:'',msg:'',bad:[],right:0,total:0,streak:0,log:[],miss:[],queue:[]},v:'flashcards',order:W.map(w=>w.id),i:0,mode:'all',front:'picture',known:{},ex:'pictures',ans:Object.fromEntries(EX.map(x=>[x,{}])),mark:Object.fromEntries(EX.map(x=>[x,{}]))};
+let flip=false,last=null,voice=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+/* ---------- flashcards ---------- */
+const ord=()=>S.set==='desk'?S.order:S.ords[S.set]??=ws().map(w=>w.id);
+const deck=()=>S.mode==='all'?ord():ord().filter(i=>S.known[i]===false);
+const cur=()=>by[deck()[S.i]];
+const say=t=>{$('say').textContent=t};
+const turn=f=>{flip=f;$('card').classList.toggle('flip',f);$('front').setAttribute('aria-hidden',f);$('back').setAttribute('aria-hidden',!f)};
+function drawCard(){
+  if(!deck().length)S.mode='all';
+  if(S.i>=deck().length)S.i=0;
+  const w=cur(),c=$('card');
+  c.classList.add('cut');turn(false);void c.offsetWidth;
+  const big=t=>`<span class="big" lang="es">${t}</span>`,es=big(tt(w)),zh=(x,z=w.zh)=>`<span class="zh ${x}" lang="zh-Hant">${z}</span>`,mean=x=>zh(x)+`<span class="en">${w.en}</span>`;
+  const f=S.front==='picture'&&!w.p?'meaning':S.front;
+  $('front').classList.toggle('has',!!w.cue&&f==='picture');
+  if(w.o){$('front').innerHTML=es+zh('');$('back').innerHTML=big(w.o)+zh('',w.oz)+`<span class="note">${w.note}</span>`}
+  else{
+    $('front').innerHTML={picture:()=>pic(w)+(w.c?`<span class="cue" lang="zh-Hant">${w.zh}</span>`:w.cue?`<span class="cue" lang="es">${w.cue}</span>`:''),spanish:()=>es,meaning:()=>mean('x')}[f]();
+    $('back').innerHTML=(w.p?pic(w):'')+es+mean('')+`<span class="note">${w.note}</span>`;
+  }
+  requestAnimationFrame(()=>c.classList.remove('cut'));
+  drawSide();save();
+}
+function drawSide(){
+  const A=ws(),n=A.filter(w=>S.known[w.id]===true).length,l=A.filter(w=>S.known[w.id]===false).length;
+  $('count').textContent=`Card ${S.i+1} of ${deck().length}`;
+  $('known').textContent=`${n} known, ${l} still learning, ${A.length-n-l} not sorted yet`;
+  $('fillbar').style.width=n/A.length*100+'%';
+  $('fronts-box').hidden=S.set==='opposites';$('fronts').children[0].hidden=!SETS[S.set].front;
+  for(const b of $('fronts').children)b.setAttribute('aria-pressed',b.dataset.f===(S.front==='picture'&&!SETS[S.set].front?'meaning':S.front));
+  for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===S.mode);
+  $('modes').children[0].textContent=`All ${A.length}`;$('modes').children[1].textContent=`Still learning (${l})`;$('modes').children[1].disabled=!l;
+  $('words-p').textContent='Choose a word to open its card. '+(SETS[S.set].list||'Your book lists them with un and una: un goes with el, una goes with la.');
+  $('words').classList.toggle('np',!SETS[S.set].front);
+  $('words').innerHTML=A.map(w=>`<li><button type="button" data-w="${w.id}">${w.p?pic(w):''}<span><b lang="es">${w.o?`${w.w} – ${w.o}`:tt(w)}</b><small><span lang="zh-Hant">${w.zh}${w.oz?' – '+w.oz:''}</span> ${w.en||''}</small></span>${S.known[w.id]===true?'<em>Known</em>':S.known[w.id]===false?'<em class="no">Learning</em>':''}</button></li>`).join('');
+}
+function step(d){const n=deck().length;S.i=(S.i+d+n)%n;say('');drawCard()}
+function sort(k){
+  const id=cur().id,end=S.i===deck().length-1,was=S.mode;
+  S.known[id]=k;
+  if(was==='learning'&&k){if(!deck().length){S.mode='all';S.i=0;say('That pile is finished. You know them all.')}else{if(end)S.i=0;say('')}}
+  else{S.i=end?0:S.i+1;const n=ws().filter(w=>S.known[w.id]===false).length;say(end?(n?`End of the pile. ${n} still to learn.`:'End of the pile. Nothing left to learn.'):'')}
+  drawCard();
+}
+$('card').onclick=()=>{turn(!flip);say('')};
+$('yes').onclick=()=>sort(true);$('no').onclick=()=>sort(false);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('mix').onclick=()=>{shuffle(ord());S.i=0;drawCard();say('Shuffled.')};
+$('fronts').onclick=e=>{const f=e.target.dataset.f;if(f){S.front=f;drawCard()}};
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;S.i=0;say('');drawCard()}};
+$('words').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;S.mode='all';S.i=ord().indexOf(b.dataset.w);say('');drawCard();$('card').focus({preventScroll:true});$('v-flashcards').scrollIntoView({block:'start'})};
+addEventListener('keydown',e=>{
+  if(S.v!=='flashcards'||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();turn(!flip)}
+});
+const speech=window.speechSynthesis;
+const voices=()=>{const v=speech.getVoices().filter(v=>/^es/i.test(v.lang));voice=v.find(x=>/es[-_]ES/i.test(x.lang))||v[0]||null;$('hear').hidden=!voice;if(S.num.n)drawNum()};
+const speak=t=>{if(!voice)return;const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.85;speech.cancel();speech.speak(u)};
+if(speech){voices();speech.addEventListener?.('voiceschanged',voices)}
+$('hear').onclick=()=>{const w=cur();speak(w.o&&flip?w.o:tt(w).replace(/[()]/g,''))};
+
+/* ---------- fill in ---------- */
+const clean=s=>s.normalize('NFC').toLowerCase().trim().replace(/\s+/g,' ').replace(/[.,;!?]+$/,'');
+const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const plural=(ex,id)=>ex==='articles'?S.plu.includes(id):ex==='sentences'&&!!SEN.find(s=>s[0]===id)[3];
+const art=(ex,id)=>plural(ex,id)?PL[by[id].a]:by[id].a;
+const full=(ex,id)=>SETS[ex]?by[id].o||tt(by[id]):`${art(ex,id)} ${by[id][plural(ex,id)?'pl':'sg'][0]}`;
+function judgeNew(set,w,raw){
+  const t=clean(raw),m=t.match(/^(el|la|los|las|un|una|unos|unas)(?: (.*))?$/),a=m?m[1]:'',u=(m?m[2]||'':t).replace(/^(es|tiene|lleva) /,''),b=bare(u),A=w.o==='mujer'?'la':w.a;
+  if(w.ok.includes(u)){
+    if(a&&a!==A)return['near',A?(/^un/.test(a)?`Right word. Use ${A} here.`:'Right word, wrong article.'):'Right word. No article here.'];
+    if(set==='family')return a?['ok',u===w.w?'Right':`Right, the same person as ${tt(w)}`]:['near','Right word. Add el or la.'];
+    return['ok',w.a&&!a?`Right: ${tt(w)}`:'Right'];
+  }
+  if(w.near.includes(u))return['near',w.nm];
+  if(w.ok.map(bare).includes(b))return['near',/ñ/.test(w.ok[0])&&!/ñ/.test(u)?'Nearly. It needs ñ.':'Nearly. Check the accent.'];
+  if(w.near.map(bare).includes(b))return['near',w.nm];
+  if(!w.o){const x=SETS[set].l.find(x=>x!==w&&[...x.ok,x.w,...x.near].map(bare).includes(b));if(x)return['no',`That means ${x.zh}. This is ${w.zh}.`]}
+  return['no',`Try again. The word starts with ${(w.o||w.w)[0]}.`];
+}
+function judge(ex,id,raw){
+  if(SETS[ex])return judgeNew(ex,by[id],raw);
+  const w=by[id],pl=plural(ex,id),A=art(ex,id);
+  if(ex==='articles')return raw===A?['ok','']:['no',/s$/.test(raw)!==pl?(pl?'This word is plural.':'This word is singular.'):(w.a==='la'?'This word is feminine.':'This word is masculine.')];
+  const t=clean(raw),m=t.match(/^(el|la|los|las|un|una|unos|unas)(?: (.*))?$/),a=m?m[1]:'',noun=m?m[2]||'':t,two=pl?'los or las':'el or la';
+  const good=w[pl?'pl':'sg'],other=w[pl?'sg':'pl'],b=bare(noun);
+  if(good.includes(noun)){
+    if(a===A)return['ok','Right'];
+    if(!a)return['near',`Right word. Add ${two}.`];
+    return['near',/^un/.test(a)?`Right word. Use ${two} here.`:'Right word, wrong article.'];
+  }
+  if(good.map(bare).includes(b))return['near',a===A?'Nearly. Check the accent.':'Nearly. Check the accent and the article.'];
+  if(other.map(bare).includes(b))return['near',pl?'Nearly. Make it plural.':'Nearly. Make it singular.'];
+  const x=W.find(x=>x!==w&&[...x.sg,...x.pl].map(bare).includes(b));
+  if(x)return['no',ex==='pictures'?`That means ${x.zh}. This is ${w.zh}.`:`That means ${x.zh}. Read the Chinese again.`];
+  return['no',`Try again. The word starts with ${good[0][0]}.`];
+}
+const li=(ex,id)=>$(`${ex}-${id}`);
+function paint(ex){
+  if(SETS[ex]&&$('x-tiles').dataset.s!==ex&&$('x-rows').dataset.s!==ex)return;
+  const N=wl(ex);
+  for(const w of N){
+    const el=li(ex,w.id),k=S.mark[ex][w.id],a=S.ans[ex][w.id]||'';
+    el.classList.remove('ok','no','near','shown');if(k)el.classList.add(k[0]);
+    el.querySelector('.msg').textContent=k?k[1]:'';
+    if(ex==='articles')for(const b of el.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.a===a);
+    else{const f=el.querySelector('input');if(f.value!==a)f.value=a;f.setAttribute('aria-invalid',!!k&&(k[0]==='no'||k[0]==='near'))}
+  }
+  if(ex==='sentences'){const used=new Set(Object.entries(S.mark.sentences).filter(([,m])=>m[0]==='ok'||m[0]==='shown').map(([i])=>i));
+    $('bank').innerHTML=[...W].sort((a,b)=>a.sg[0].localeCompare(b.sg[0],'es')).map(w=>used.has(w.id)?`<s>${w.sg[0]}</s>`:`<span>${w.sg[0]}</span>`).join('')}
+  const ms=Object.values(S.mark[ex]),n=ms.filter(m=>m[0]==='ok').length,miss=missed(ex).length;
+  $('score').textContent=`${n} of ${N.length} right`;
+  $('review').hidden=!miss;$('review').textContent=`Practise ${miss} missed ${miss===1?'word':'words'} as flashcards`;
+}
+const missed=ex=>wl(ex).filter(w=>{const k=S.mark[ex][w.id];return k&&k[0]!=='ok'}).map(w=>w.id);
+function grade(ex,id){const a=S.ans[ex][id];if(a&&a.trim()&&S.mark[ex][id]?.[0]!=='shown')S.mark[ex][id]=judge(ex,id,a)}
+function shuffle(o){for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+function newArts(){const ids=W.map(w=>w.id);S.plu=shuffle([...ids]).slice(0,4);S.arts=shuffle(ids)}
+function buildArts(){
+  if(S.arts.length!==W.length)newArts();
+  $('articles').innerHTML=S.arts.map(id=>{const w=by[id],t=plural('articles',id)?w.pl[0]:w.w;return`<li id="articles-${id}">${pic(w)}<div><div class="n"><span lang="es">${t}</span><small lang="zh-Hant">${w.zh}</small></div><div class="seg" role="group" aria-label="Article for ${t}" style="margin-top:6px">${ART.map(a=>`<button type="button" lang="es" data-a="${a}" data-id="${id}">${a}</button>`).join('')}</div></div><span class="msg"></span></li>`}).join('');
+}
+// tiles for the picture sets, rows for the word sets
+function buildNew(set){
+  const s=SETS[set],t=$(s.front?'x-tiles':'x-rows');if(t.dataset.s===set)return;
+  delete $('x-tiles').dataset.s;delete $('x-rows').dataset.s;$('tiles').innerHTML=$('rows').innerHTML='';t.dataset.s=set;
+  const f=(w,l,p)=>`<input id="in-${set}-${w.id}" data-id="${w.id}" lang="es" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${p}" aria-label="${l}">`;
+  if(s.front)$('tiles').innerHTML=s.l.map((w,i)=>`<li class="az" id="${set}-${w.id}"><span class="num">${i+1}</span>${pic(w)}<span class="cap ${w.c?'on':''}" lang="zh-Hant">${w.zh}</span>${f(w,`Picture ${i+1}`,w.cue||'el / la …')}<span class="msg"></span></li>`).join('');
+  else $('rows').innerHTML=s.l.map(w=>`<li id="${set}-${w.id}">${w.o?`<div class="q"><b lang="es">${w.w}</b><small lang="zh-Hant">${w.zh}</small></div>`:`<div class="q zh"><span lang="zh-Hant">${w.zh}</span><small>${w.en}</small></div>`}${f(w,w.o?`Opposite of ${w.w}`:`Spanish for ${w.en}`,'')}<span class="msg"></span></li>`).join('');
+}
+function type(f,k){const s=f.selectionStart??f.value.length,n=f.selectionEnd??s;f.focus();f.setRangeText(k,s,n,'end');f.dispatchEvent(new Event('input',{bubbles:true}))}
+function build(){
+  $('keys').innerHTML=$('num-keys').innerHTML=[...'áéíóúñ'].map(k=>`<button type="button" lang="es" data-k="${k}">${k}</button>`).join('');
+  const f=(ex,id,l)=>`<input id="in-${ex}-${id}" data-id="${id}" lang="es" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${ex==='pictures'?'el / la …':''}" aria-label="${l}">`;
+  $('pictures').innerHTML=W.map(w=>`<li class="az" id="pictures-${w.id}"><span class="num">${w.n}</span>${pic(w)}<span class="cap" lang="zh-Hant">${w.zh}</span>${f('pictures',w.id,`Picture ${w.n}`)}<span class="msg"></span></li>`).join('');
+  buildArts();
+  $('sentences').innerHTML=SEN.map(([id,t,z],i)=>{const[a,b]=t.split('___');return`<li id="sentences-${id}"><div class="s" lang="es">${a}${f('sentences',id,`Missing word, sentence ${i+1}`)}${b}</div><div class="z" lang="zh-Hant">${z}</div><div class="msg"></div></li>`}).join('');
+  for(const[box,E]of[['pictures',()=>'pictures'],['sentences',()=>'sentences'],['tiles',()=>S.set],['rows',()=>S.set]]){
+    $(box).oninput=e=>{const id=e.target.dataset.id,ex=E();S.ans[ex][id]=e.target.value;delete S.mark[ex][id];paint(ex);save()};
+    $(box).addEventListener('focusin',e=>{if(e.target.matches('input'))last=e.target});
+    $(box).addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||!e.target.matches('input'))return;e.preventDefault();const id=e.target.dataset.id,ex=E();grade(ex,id);paint(ex);save();const k=S.mark[ex][id];if(!k||k[0]==='ok'||k[0]==='shown'){const all=[...$(box).querySelectorAll('input')];all[all.indexOf(e.target)+1]?.focus()}});
+  }
+  $('articles').onclick=e=>{const{a,id}=e.target.dataset;if(!a)return;S.ans.articles[id]=a;delete S.mark.articles[id];paint('articles');save()};
+}
+$('keys').onpointerdown=e=>e.preventDefault();
+$('keys').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const box=$({family:'tiles',looks:'tiles',character:'rows',opposites:'rows'}[exn()]||exn()),f=last&&last.isConnected&&box.contains(last)?last:box.querySelector('input');type(f,k)};
+$('check').onclick=()=>{const ex=exn();for(const w of wl(ex))grade(ex,w.id);paint(ex);save();if(!Object.keys(S.mark[ex]).length)$('score').textContent='Answer at least one first'};
+$('show').onclick=()=>{const ex=exn();for(const w of wl(ex)){grade(ex,w.id);if(S.mark[ex][w.id]?.[0]!=='ok'){S.ans[ex][w.id]=ex==='articles'?art(ex,w.id):full(ex,w.id);S.mark[ex][w.id]=['shown','Answer shown']}}paint(ex);save()};
+$('reset').onclick=()=>{const ex=exn();S.ans[ex]={};S.mark[ex]={};if(ex==='articles'){newArts();buildArts()}paint(ex);save();$('v-fill-in').scrollIntoView({block:'start'})};
+$('review').onclick=()=>{for(const id of missed(exn()))S.known[id]=false;S.mode='learning';S.i=0;S.v='flashcards';location.hash='flashcards';drawCard();view();scrollTo(0,0)};
+$('sets').innerHTML=Object.entries(SETS).map(([k,s])=>`<button type="button" data-s="${k}">${s.t} <span lang="zh-Hant">${s.zh}</span></button>`).join('');
+$('sets').onclick=e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(!s||s===S.set)return;S.set=s;S.i=0;S.mode='all';say('');drawCard();view();save()};
+$('hint').onclick=()=>{S.hint=!S.hint;view();save()};
+$('exs').onclick=e=>{const x=e.target.dataset.e;if(x){S.ex=x;view();save()}};
+
+/* ---------- numbers ---------- */
+const U=' uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' ');
+const TEN='   treinta cuarenta cincuenta sesenta setenta ochenta noventa'.split(' ');
+const HUN=' ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos'.split(' ');
+const small=n=>{
+  if(n===100)return'cien';
+  const h=Math.floor(n/100),r=n%100,o=[];
+  if(h)o.push(HUN[h]);
+  if(r&&r<30)o.push(U[r]);
+  if(r>=30){o.push(TEN[Math.floor(r/10)]);if(r%10)o.push('y',U[r%10])}
+  return o.join(' ');
+};
+const words=n=>{
+  if(n===1000000)return'un millón';
+  const t=Math.floor(n/1000),r=n%1000,o=[];
+  if(t===1)o.push('mil');
+  if(t>1)o.push(small(t).replace(/veintiuno$/,'veintiún').replace(/uno$/,'un'),'mil');
+  if(r)o.push(small(r));
+  return o.join(' ');
+};
+const digits=n=>n<10000?String(n):String(n).replace(/\B(?=(\d{3})+$)/g,'\u2009');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const low=()=>Math.random()<1/3?rnd(1,99):rnd(100,1000);
+const high=()=>[()=>rnd(1001,9999),()=>rnd(10000,99999),()=>rnd(100000,1000000)][rnd(0,2)]();
+const pick=()=>{const r=S.num.range;return r==='low'?low():r==='high'?high():Math.random()<.5?low():high()};
+function deal(){
+  const q=S.num;let n=q.queue.shift();
+  if(!n)do n=pick();while(n===q.n);
+  Object.assign(q,{n,val:'',tries:0,done:'',msg:'',bad:[]});
+  drawNum();save();
+}
+// words the student wrote that have no partner in the right answer, in order
+function extra(a,b){
+  const L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const out=[];let i=0,j=0;
+  while(i<a.length){if(j<b.length&&a[i]===b[j]){i++;j++}else if(j<b.length&&L[i][j+1]>L[i+1][j])j++;else out.push(i++)}
+  return out;
+}
+function hint(u,r){
+  const has=x=>x.test(u),ys=s=>(s.match(/\by\b/g)||[]).length;
+  if(/\d/.test(u))return'Write it in words.';
+  if(has(/veinte y/))return'21 to 29 are one word, such as veintiuno.';
+  if(has(/cinco ?cientos/)&&/quinientos/.test(r))return'500 is irregular: quinientos.';
+  if(has(/siete ?cientos/)&&/setecientos/.test(r))return'700 is irregular: setecientos.';
+  if(has(/nueve ?cientos/)&&/novecientos/.test(r))return'900 is irregular: novecientos.';
+  if(has(/(dos|tres|cuatro|seis|ocho) cientos/))return'Hundreds are one word, such as doscientos.';
+  if(has(/cientas/))return'When you count, hundreds end in -os.';
+  if(has(/(cien|ciento|cientos|mil) y\b/))return'Y only joins tens and units, as in treinta y dos.';
+  if(has(/\bmiles\b/))return'Mil stays singular: dos mil.';
+  if(has(/^uno? mil\b/))return'1000 is just mil, without un.';
+  if(has(/uno mil\b/))return'Uno shortens before mil: treinta y un mil.';
+  if(has(/\bciento mil\b/)&&/\bcien mil\b/.test(r))return'100 000 is cien mil.';
+  if(has(/\bcien\b/)&&!/\bcien\b/.test(r))return'Cien becomes ciento when more follows, as in ciento dos.';
+  if(has(/^ciento$/))return'Exactly 100 is cien.';
+  if(ys(u)<ys(r))return'Put y between the tens and the units.';
+  return'';
+}
+function checkNum(){
+  const q=S.num;if(q.done){deal();return}
+  if(!q.val.trim()){q.msg='Write an answer first.';q.bad=[];drawNum();return}
+  let ok=false;q.bad=[];
+  if(q.dir==='write'){
+    const u=clean(q.val).replace(/-/g,' ').replace(/\s+/g,' '),r=words(q.n);ok=u===r;
+    if(!ok){
+      const a=u.split(' '),b=r.split(' '),A=a.map(bare),B=b.map(bare);
+      if(bare(u)===bare(r)){q.bad=extra(a,b).map(i=>a[i]);q.msg='Nearly. Check the accent on:'}
+      else{const x=extra(A,B);q.bad=x.map(i=>a[i]);const h=hint(bare(u),bare(r));q.msg=(h||(x.length?'Not quite.':'A word is missing.'))+(x.length?' Look at:':'')}
+    }
+  }else{
+    const u=q.val.replace(/\D/g,'').replace(/^0+/,'');ok=u===String(q.n);
+    if(!ok)q.msg=u.length===String(q.n).length?'Not quite. Check each digit.':`Not quite. You wrote ${u.length} ${u.length===1?'digit':'digits'}; it has ${String(q.n).length}.`;
+  }
+  if(ok)finish(q.tries?'late':'ok');else{q.tries++;drawNum();save()}
+}
+function finish(k){
+  const q=S.num;q.done=k;q.bad=[];q.total++;
+  q.streak=k==='ok'?q.streak+1:0;if(k==='ok')q.right++;else q.miss=[...new Set([...q.miss,q.n])];
+  q.msg=k==='ok'?'Right.':k==='late'?'Right, after another try.':'Read it aloud once, then go on.';
+  q.log=[{n:q.n,k},...q.log].slice(0,12);
+  drawNum();save();
+}
+function drawNum(){
+  const q=S.num,d=q.dir,f=$('num-in'),big=x=>`<span class="nd">${digits(x)}</span>`,wd=x=>`<span class="nw" lang="es">${words(x)}</span>`;
+  $('slate').innerHTML=q.done?big(q.n)+wd(q.n):d==='write'?big(q.n):d==='read'?wd(q.n):'<button id="play" type="button">Play the number</button>';
+  $('num-ask').textContent={write:'Write it in Spanish',read:'Write the digits',hear:'Listen and write the digits'}[d];
+  if(f.value!==q.val)f.value=q.val;
+  f.readOnly=!!q.done;f.setAttribute('inputmode',d==='write'?'text':'numeric');f.lang=d==='write'?'es':'en';
+  $('num-keys').hidden=d!=='write'||!!q.done;
+  const m=$('num-msg');m.textContent=q.msg;
+  q.bad.forEach((b,i)=>{const s=document.createElement('mark');s.lang='es';s.textContent=b;m.append(i?', ':' ',s)});
+  $('num-check').textContent=q.done?'Next number':'Check';
+  $('num-show').hidden=!!q.done;$('num-hear').hidden=!voice||(!q.done&&d!=='hear');
+  $('num-score').textContent=q.total?`${q.right} of ${q.total} right first time${q.streak>1?`, ${q.streak} in a row`:''}`:'Nothing answered yet';
+  for(const b of $('num-dirs').children)b.setAttribute('aria-pressed',b.dataset.d===d);
+  for(const b of $('num-ranges').children)b.setAttribute('aria-pressed',b.dataset.r===q.range);
+  $('num-dirs').children[2].hidden=!voice&&d!=='hear';
+  $('num-log').innerHTML=q.log.map(({n,k})=>`<li><b>${digits(n)}</b><span lang="es">${words(n)}</span><em class="${k==='ok'?'':'no'}">${{ok:'Right',late:'Second try',shown:'Shown'}[k]}</em></li>`).join('')||'<li class="none">The numbers you answer will be listed here.</li>';
+  $('num-retry').hidden=!q.miss.length;$('num-retry').textContent=`Retry ${q.miss.length} missed ${q.miss.length===1?'number':'numbers'}`;
+}
+function buildNum(){
+  const row=(t,a,odd=[])=>`<h3>${t}</h3><ul>${a.map(n=>`<li class="${odd.includes(n)?'odd':''}"><b>${digits(n)}</b> <span lang="es">${words(n)}</span></li>`).join('')}</ul>`;
+  const seq=(a,b,s=1)=>{const o=[];for(let i=a;i<=b;i+=s)o.push(i);return o};
+  $('blocks').innerHTML=row('1 to 29',seq(1,29),[16,22,23,26])+row('Tens',seq(30,90,10))+row('Hundreds',seq(100,900,100),[500,700,900])+row('Thousands and up',[1000,2000,21000,31000,100000,1000000],[21000,31000]);
+}
+$('num-in').oninput=e=>{S.num.val=e.target.value.replace(/\n/g,' ');save()};
+$('num-in').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();checkNum()}};
+$('num-check').onclick=()=>{checkNum();$('num-in').focus({preventScroll:true})};
+$('num-show').onclick=()=>finish('shown');
+$('num-hear').onclick=()=>speak(words(S.num.n));
+$('slate').onclick=e=>{if(e.target.id==='play')speak(words(S.num.n))};
+$('num-dirs').onclick=e=>{const d=e.target.dataset.d;if(d&&d!==S.num.dir){S.num.dir=d;deal()}};
+$('num-ranges').onclick=e=>{const r=e.target.dataset.r;if(r&&r!==S.num.range){S.num.range=r;S.num.queue=[];deal()}};
+$('num-retry').onclick=()=>{S.num.queue=[...S.num.miss];S.num.miss=[];deal();$('v-numbers').scrollIntoView({block:'start'});$('num-in').focus({preventScroll:true})};
+$('num-keys').onpointerdown=e=>e.preventDefault();
+$('num-keys').onclick=e=>{if(e.target.dataset.k)type($('num-in'),e.target.dataset.k)};
+
+/* ---------- views ---------- */
+const VS=['flashcards','fill-in','numbers'];
+function view(){
+  for(const v of VS){$('v-'+v).hidden=v!==S.v;$('nav-'+v).setAttribute('aria-pressed',v===S.v)}
+  const ex=exn(),desk=S.set==='desk',tiles=!!SETS[ex]?.front;
+  $('pick').hidden=S.v!=='flashcards'&&S.v!=='fill-in';
+  for(const b of $('sets').children)b.setAttribute('aria-pressed',b.dataset.s===S.set);
+  if(!desk)buildNew(S.set);
+  for(const x of['pictures','articles','sentences'])$('x-'+x).hidden=x!==ex;
+  $('x-tiles').hidden=desk||!tiles;$('x-rows').hidden=desk||tiles;$('exs').hidden=!desk;
+  for(const b of $('exs').children)b.setAttribute('aria-pressed',b.dataset.e===S.ex);
+  $('how').textContent=desk?HOW[ex]:SETS[S.set].how;$('keys').hidden=ex==='articles';
+  $('hint').hidden=ex!=='pictures'&&!tiles;$('hint').textContent=S.hint?'Hide the Chinese':'Show the Chinese';$('pictures').classList.toggle('hint',S.hint);$('tiles').classList.toggle('hint',S.hint);
+  $('reset').textContent=ex==='articles'?'New round':'Start this exercise again';
+  paint(ex);
+}
+for(const v of VS)$('nav-'+v).onclick=()=>{S.v=v;location.hash=v;view();save()};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VS.includes(h)&&h!==S.v){S.v=h;view();save()}});
+function start(d){
+  let o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+  // version 1 asked for un/una and plurals: keep the sorted cards, drop its exercise answers
+  const fix=x=>{if(x.ver===2)return x;const{ans,mark,...k}=x;return k},base=S.num,ba=S.ans,bm=S.mark;
+  S={...S,...fix(o),...(d&&d.order?fix(d):{})};S.num={...base,...S.num};S.ans={...ba,...S.ans};S.mark={...bm,...S.mark};if(!SETS[S.set])S.set='desk';
+  const h=location.hash.slice(1);if(VS.includes(h))S.v=h;
+  build();buildNum();drawCard();EX.forEach(paint);if(S.num.n)drawNum();else deal();view();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
